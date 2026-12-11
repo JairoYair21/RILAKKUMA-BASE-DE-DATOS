@@ -126,7 +126,6 @@ INSERT INTO guias_por_mes_motivo_acoplamiento (
     'EG01', 1045, 'V8K-901', 'A7P-882', 'MOQUEGUA', 'EMITIDA'
 );
 B. ============================================================Consulta de datos============================================================
-SQL
 -- 1. Control de gastos de combustible en un mes desde una fecha (con total y promedio)
 SELECT
     tipo,
@@ -179,8 +178,7 @@ FROM guias_por_mes_motivo_acoplamiento
 WHERE anio_mes = '2026-11'
   AND motivo_traslado = 'Venta'
   AND id_acoplamiento = 401;
-C. Actualización de datos
-SQL
+C. ============================================================Actualización de datos============================================================
 -- 1. Corregir comprobante y observación de un viático tras validación contable
 UPDATE viaticos_por_tipo_mes
 SET comprobante = 'F002-001999',
@@ -202,7 +200,7 @@ WHERE estado = 'EN_RUTA'
   AND id_flete = 5001
 IF EXISTS;
 
-============================================================ 3. Actualizar dirección o motivo de traslado de una guía emitida============================================================
+--3. Actualizar dirección o motivo de traslado de una guía emitida
 UPDATE guias_por_departamento_mes
 SET direccion_llegada = 'Terminal Portuario Ilo - Muelle Sur',
     motivo_traslado = 'Traslado entre establecimientos de la misma empresa'
@@ -221,7 +219,7 @@ WHERE estado = 'DISPONIBLE'
   AND id_tractocamion = 301
 IF EXISTS;
 ============================================================D. Eliminación de datos============================================================
-SQL
+
 -- 1. Limpiar observación y comprobante de un viático registrado de forma preliminar
 DELETE observacion, comprobante
 FROM viaticos_por_tipo_mes
